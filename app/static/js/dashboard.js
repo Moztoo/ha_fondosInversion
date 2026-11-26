@@ -5,7 +5,7 @@
 
 let state = {
   page: 1,
-  limit: 25,
+  limit: 50,
   total: 0,
   search: "",
   segment: "",
@@ -121,6 +121,17 @@ function setupEventListeners() {
     state.page = 1;
     loadSeriesTable();
   });
+
+  // Page size select
+  const pageSizeSelect = document.getElementById("pageSizeSelect");
+  if (pageSizeSelect) {
+    pageSizeSelect.value = String(state.limit);
+    pageSizeSelect.addEventListener("change", (e) => {
+      state.limit = parseInt(e.target.value, 10);
+      state.page = 1;
+      loadSeriesTable();
+    });
+  }
 
   // View mode switcher (Cards vs Table)
   const cardsBtn = document.getElementById("viewCardsBtn");

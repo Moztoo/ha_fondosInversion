@@ -280,24 +280,28 @@ table {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
-  font-size: 13px;
+  font-size: 12px;
 }
 
 th {
-  background-color: rgba(24, 24, 27, 0.8);
+  background-color: rgba(24, 24, 27, 0.95);
   color: var(--text-secondary);
   font-weight: 600;
   text-transform: uppercase;
-  font-size: 11px;
-  letter-spacing: 0.05em;
-  padding: 12px 16px;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  padding: 8px 10px;
   border-bottom: 1px solid var(--border-subtle);
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
 td {
-  padding: 14px 16px;
+  padding: 6px 10px;
   border-bottom: 1px solid var(--border-subtle);
   color: var(--text-primary);
+  line-height: 1.3;
 }
 
 tr:hover td {
@@ -306,9 +310,9 @@ tr:hover td {
 
 .badge {
   display: inline-block;
-  padding: 2px 8px;
+  padding: 1px 6px;
   border-radius: 4px;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 600;
 }
 .badge-series {
@@ -331,15 +335,33 @@ tr:hover td {
   font-weight: 600;
 }
 
-/* Pagination Bar */
+/* Pagination Bar & Page Size Selector */
 .pagination-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 14px 20px;
+  padding: 10px 16px;
   border-top: 1px solid var(--border-subtle);
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: 12px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.page-size-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.page-size-select {
+  padding: 4px 8px;
+  font-size: 11px;
+}
+
+.pagination-actions {
+  display: flex;
+  gap: 8px;
 }
 
 /* Modal for Detail & Historical Chart */
@@ -515,18 +537,18 @@ tr:hover td {
 .mobile-cards-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 12px;
-  padding: 16px;
+  gap: 8px;
+  padding: 10px 12px;
 }
 
 .fund-card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  padding: 14px 16px;
+  border-radius: 10px;
+  padding: 10px 12px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
   transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
   position: relative;
 }
@@ -539,19 +561,19 @@ tr:hover td {
 .fund-card-header {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: 8px;
+  align-items: center;
+  gap: 6px;
 }
 
 .fund-card-title-group {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
 }
 
 .fund-ticker {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
   color: #fff;
   letter-spacing: -0.01em;
@@ -565,14 +587,14 @@ tr:hover td {
 }
 
 .fund-price {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
   font-family: var(--font-mono);
   color: #fff;
 }
 
 .fund-date {
-  font-size: 10px;
+  font-size: 9px;
   color: var(--text-muted);
   font-family: var(--font-mono);
 }
@@ -581,16 +603,16 @@ tr:hover td {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 12px;
+  font-size: 11px;
   color: var(--text-secondary);
 }
 
 .badge-calif {
-  font-size: 11px;
-  padding: 2px 7px;
+  font-size: 10px;
+  padding: 1px 5px;
   background: rgba(14, 165, 233, 0.15);
   color: #38bdf8;
-  border-radius: 4px;
+  border-radius: 3px;
   font-family: var(--font-mono);
   font-weight: 600;
 }
@@ -598,10 +620,10 @@ tr:hover td {
 .fund-card-yields {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
+  gap: 4px;
   background-color: rgba(0, 0, 0, 0.35);
-  padding: 8px 10px;
-  border-radius: 8px;
+  padding: 5px 6px;
+  border-radius: 6px;
   border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
@@ -610,8 +632,8 @@ tr:hover td {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  border-radius: 6px;
-  padding: 3px 2px;
+  border-radius: 4px;
+  padding: 2px;
 }
 
 .yield-pill-card.highlight {
@@ -620,16 +642,16 @@ tr:hover td {
 }
 
 .yield-card-lbl {
-  font-size: 10px;
+  font-size: 9px;
   text-transform: uppercase;
   color: var(--text-muted);
   font-weight: 600;
-  letter-spacing: 0.04em;
-  margin-bottom: 2px;
+  letter-spacing: 0.03em;
+  margin-bottom: 1px;
 }
 
 .yield-card-val {
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 700;
   font-family: var(--font-mono);
 }
@@ -638,16 +660,16 @@ tr:hover td {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-top: 6px;
+  padding-top: 4px;
   border-top: 1px solid rgba(255, 255, 255, 0.05);
-  font-size: 11px;
+  font-size: 10px;
   color: var(--text-secondary);
 }
 
 .btn-xs {
-  padding: 4px 10px;
-  font-size: 11px;
-  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 10px;
+  border-radius: 4px;
 }
 
 /* ==========================================================================

@@ -155,12 +155,22 @@
         <!-- Populated via JS -->
       </div>
 
-      <!-- Pagination -->
+      <!-- Pagination & Page Size Control -->
       <div class="pagination-bar">
+        <div class="page-size-wrapper">
+          <label for="pageSizeSelect" style="color: var(--text-muted); font-size: 12px;">Mostrar:</label>
+          <select id="pageSizeSelect" class="select-dropdown page-size-select">
+            <option value="25">25 por pág.</option>
+            <option value="50" selected>50 por pág.</option>
+            <option value="100">100 por pág.</option>
+            <option value="250">250 por pág.</option>
+            <option value="500">500 (Todos)</option>
+          </select>
+        </div>
         <span id="pageInfo">Cargando series...</span>
-        <div style="display: flex; gap: 8px;">
-          <button id="prevPageBtn" class="btn btn-outline" style="padding: 6px 12px;" disabled>Anterior</button>
-          <button id="nextPageBtn" class="btn btn-outline" style="padding: 6px 12px;">Siguiente</button>
+        <div class="pagination-actions">
+          <button id="prevPageBtn" class="btn btn-outline" style="padding: 5px 12px; font-size: 12px;" disabled>Anterior</button>
+          <button id="nextPageBtn" class="btn btn-outline" style="padding: 5px 12px; font-size: 12px;">Siguiente</button>
         </div>
       </div>
     </section>

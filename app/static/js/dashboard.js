@@ -240,6 +240,46 @@ function formatCurrency(val) {
   return `<span class="mono" style="font-weight: 600;">$${val.toFixed(4)}</span>`;
 }
 
+function getSegmentBadge(segment) {
+  let cls = "badge-segment-pf";
+  let label = segment;
+  if (segment === "Personas Morales") {
+    cls = "badge-segment-pm";
+    label = "P. Morales";
+  } else if (segment === "Colaboradores BBVA") {
+    cls = "badge-segment-colab";
+    label = "Colaboradores";
+  } else if (segment === "Personas Físicas") {
+    label = "P. Físicas";
+  }
+  return `<span class="badge ${cls}">${label}</span>`;
+}
+
+function getCategoryBadge(category) {
+  let cls = "badge-cat-default";
+  const catLower = (category || "").toLowerCase();
+  if (catLower.includes("renta variable")) {
+    cls = "badge-cat-rv";
+  } else if (catLower.includes("deuda")) {
+    cls = "badge-cat-deuda";
+  } else if (catLower.includes("divisas") || catLower.includes("dolarizad")) {
+    cls = "badge-cat-divisas";
+  } else if (catLower.includes("multiactivo")) {
+    cls = "badge-cat-multiactivo";
+  } else if (catLower.includes("estrategia")) {
+    cls = "badge-cat-estrategia";
+  } else if (catLower.includes("ciclo")) {
+    cls = "badge-cat-ciclos";
+  }
+  return `<span class="badge badge-category ${cls}">${category}</span>`;
+}
+
+function getSegmentCardClass(segment) {
+  if (segment === "Personas Morales") return "card-seg-pm";
+  if (segment === "Colaboradores BBVA") return "card-seg-colab";
+  return "card-seg-pf";
+}
+
 async function loadSeriesTable() {
   const tbody = document.getElementById("seriesTableBody");
   const cardsContainer = document.getElementById("seriesCardsContainer");
@@ -307,8 +347,8 @@ async function loadSeriesTable() {
         </td>
         <td style="font-weight: 700; color: #fff;">${item.ticker}</td>
         <td><span class="badge badge-series">${item.series}</span></td>
-        <td><span class="badge badge-segment">${item.segment}</span></td>
-        <td style="color: var(--text-secondary); font-size: 12px;">${item.category}</td>
+        <td>${getSegmentBadge(item.segment)}</td>
+        <td>${getCategoryBadge(item.category)}</td>
         <td class="mono" style="text-align: right;">$${(item.minimo_inversion || 0).toLocaleString()}</td>
         <td style="text-align: center;">${califBadge}</td>
         <td style="text-align: right;">${formatPercent(item.rendimiento_diario)}</td>
@@ -330,7 +370,7 @@ async function loadSeriesTable() {
       // 2. Render Mobile / Responsive Card (No horizontal scroll needed!)
       if (cardsContainer) {
         const card = document.createElement("div");
-        card.className = "fund-card";
+        card.className = `fund-card ${getSegmentCardClass(item.segment)}`;
         card.onclick = (e) => {
           if (e.target.closest(".fav-star-btn")) return;
           openHistoricalModal(item.ticker, item.series, item.segment);
@@ -346,7 +386,7 @@ async function loadSeriesTable() {
               <button class="${favClass}" onclick="toggleFavorite('${item.ticker}', '${item.series}', this, event)" title="${favTitle}">${favChar}</button>
               <span class="fund-ticker">${item.ticker}</span>
               <span class="badge badge-series">${item.series}</span>
-              <span class="badge badge-segment">${item.segment}</span>
+              ${getSegmentBadge(item.segment)}
             </div>
             <div class="fund-card-price-group">
               <span class="fund-price">${formatCurrency(item.precio)}</span>
@@ -355,7 +395,7 @@ async function loadSeriesTable() {
           </div>
 
           <div class="fund-card-meta">
-            <span>${item.category}</span>
+            ${getCategoryBadge(item.category)}
             ${califCardBadge}
           </div>
 

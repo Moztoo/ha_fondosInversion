@@ -342,13 +342,13 @@ async function loadSeriesTable() {
       // 1. Render Desktop Table Row
       const tr = document.createElement("tr");
       tr.innerHTML = `
-        <td style="text-align: center;">
+        <td style="text-align: center; padding: 2px;">
           <button class="${favClass}" onclick="toggleFavorite('${item.ticker}', '${item.series}', this, event)" title="${favTitle}">${favChar}</button>
         </td>
         <td style="font-weight: 700; color: #fff;">${item.ticker}</td>
-        <td><span class="badge badge-series">${item.series}</span></td>
+        <td style="text-align: center;"><span class="badge badge-series">${item.series}</span></td>
         <td>${getSegmentBadge(item.segment)}</td>
-        <td>${getCategoryBadge(item.category)}</td>
+        <td style="max-width: 135px; white-space: normal; word-break: break-word;">${getCategoryBadge(item.category)}</td>
         <td class="mono" style="text-align: right;">$${(item.minimo_inversion || 0).toLocaleString()}</td>
         <td style="text-align: center;">${califBadge}</td>
         <td style="text-align: right;">${formatPercent(item.rendimiento_diario)}</td>
@@ -358,10 +358,10 @@ async function loadSeriesTable() {
         <td style="text-align: right; font-weight: 700;">${formatPercent(item.rendimiento_1a)}</td>
         <td style="text-align: right;">${formatPercent(item.rendimiento_2a)}</td>
         <td style="text-align: right;">${formatCurrency(item.precio)}</td>
-        <td class="mono" style="text-align: center; color: var(--text-muted); font-size: 11px;">${item.report_date || "-"}</td>
+        <td class="mono" style="text-align: center; color: var(--text-muted); font-size: 10px;">${item.report_date || "-"}</td>
         <td style="text-align: center;">
-          <button class="btn btn-outline" style="padding: 3px 8px; font-size: 11px;" onclick="openHistoricalModal('${item.ticker}', '${item.series}', '${item.segment}')">
-            📈 Graficar
+          <button class="btn btn-outline" style="padding: 2px 6px; font-size: 11px;" onclick="openHistoricalModal('${item.ticker}', '${item.series}', '${item.segment}')" title="Ver gráfica histórica">
+            📈
           </button>
         </td>
       `;
